@@ -2,7 +2,7 @@
 
 ```act
 behaviour add of SafeAdd
-interface add(uint256 X, uint256 Y)
+interface add(uint256 x, uint256 y)
 
 iff in range uint256
 
