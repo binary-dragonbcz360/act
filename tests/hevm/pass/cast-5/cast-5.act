@@ -1,4 +1,13 @@
-constructor of C
+constructor of A
+interface constructor(uint w1)
+
+iff
+    CALLVALUE == 0
+
+creates
+    uint w := w1
+
+constructor of B
 interface constructor(uint z1)
 
 iff
@@ -7,28 +16,28 @@ iff
 creates
     uint z := z1
 
-constructor of A
-interface constructor(uint x1)
-
-iff
-    CALLVALUE == 0
-
-creates
-    uint x := x1
-    C c := create C(42)
-
-
-constructor of B
-interface constructor(address x, address y)
+constructor of C
+interface constructor(address a1, address a2)
 
 pointers
-  x |-> A
-  y |-> A
-
+  a1 |-> A
+  a2 |-> B
+  
 iff
     CALLVALUE == 0
-    x =/= y
 
 creates
-    A a1 := x
-    C c := x.c
+    A a := a1
+    B b := a2
+
+constructor of D
+interface constructor(address a1, address a2)
+
+pointers
+  a1 |-> A
+
+iff
+    CALLVALUE == 0    
+
+creates
+    C c1 := create C(a1, a2)
